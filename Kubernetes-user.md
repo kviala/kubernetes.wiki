@@ -62,7 +62,7 @@ contexts:
 - context:
   name: dev-admin
 ```
-### Add all the needed information in the config file.
+### Add all the needed information in the config file
 
 First we add the cluster specs into the config file (the certificate must be base64 encoded)
 ```
@@ -87,15 +87,16 @@ kubectl config --kubeconfig=config set-context dev-admin \
 ```
 
 ### Modifying config file
-Edit the config file with the following and add "-data" to any of the "*-certificate" fields. <br/>
+Edit the config file with the following and add "-data" to any of the "certificate" fields. <br/>
 Otherwise it will look for a certificate path instead of getting the data in the file.<br/>
-For now, it is not working to pass the "--*-certificate-data" argument directly). <br/>
-As a reference, here is the config file: <br/>
+For now, it is not working to pass the "<...>-certificate-data" argument directly). <br/>
+<br/>
+As a reference, here is the complete config file: <br/>
 ```
 apiVersion: v1
 clusters:
 - cluster:
-    certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUM1ekNDQWMr<...>
+    certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUM1ekNDQWMr<trunc...>
     server: https://192.168.137.30:6443
   name: development
 contexts:
@@ -110,8 +111,8 @@ preferences: {}
 users:
 - name: kevin
   user:
-    client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN0ekNDQV<...>
-    client-key-data: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFc<...>
+    client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN0ekNDQV<trunc...>
+    client-key-data: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFc<trunc...>
 ```
 
 ### Use the config file
